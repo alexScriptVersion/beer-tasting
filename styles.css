@@ -1,0 +1,631 @@
+/* ======== styles.css (mobile-first) ======== */
+
+/* Easy reset + sensible defaults */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: #fbe0a9;
+    /* soft beer-ish background */
+    color: #111;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Color tokens */
+:root {
+    --accent: #f6a800;
+    /* gold */
+    --accent-dark: #d17f00;
+    /* darker gold */
+    --muted: #6b6b6b;
+}
+
+/* -------- HERO (mobile-first) -------- */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    /* full screen hero */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1.25rem;
+    overflow: hidden;
+}
+
+/* decorative bubbles container (non-interactive) */
+.bubbles {
+    position: absolute;
+    inset: 0;
+    /* cover the hero */
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* each bubble is absolutely positioned and will animate upwards */
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  background: #fff;   /* solid, milky white */
+  border: 2px solid rgba(255, 255, 255, 0.787); /* gives them a foamy edge */
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7); /* soft glow */
+  opacity: 0.9;
+  transform: translateY(0);
+  filter: blur(0.5px); /* slight blur = softer bubbles */
+}
+
+/* individual bubble variations (positions, sizes, durations) */
+.bubble:nth-child(1) {
+    left: 8%;
+    width: 18px;
+    height: 18px;
+    animation: rise 7s linear infinite;
+    animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+    left: 23%;
+    width: 10px;
+    height: 10px;
+    animation: rise 9s linear infinite;
+    animation-delay: 1.5s;
+}
+
+.bubble:nth-child(3) {
+    left: 38%;
+    width: 20px;
+    height: 20px;
+    animation: rise 5.5s linear infinite;
+    animation-delay: 1.5s;
+}
+
+.bubble:nth-child(4) {
+    left: 55%;
+    width: 14px;
+    height: 14px;
+    animation: rise 8s linear infinite;
+    animation-delay: 0.6s;
+}
+
+.bubble:nth-child(5) {
+    left: 72%;
+    width: 22px;
+    height: 22px;
+    animation: rise 11s linear infinite;
+    animation-delay: 2s;
+}
+
+.bubble:nth-child(6) {
+    left: 88%;
+    width: 12px;
+    height: 12px;
+    animation: rise 6.5s linear infinite;
+    animation-delay: 0.2s;
+}
+
+.bubble:nth-child(7) {
+    left: 93%;
+    width: 15px;
+    height: 15px;
+    animation: rise 9.5s linear infinite;
+    animation-delay: 0.8s;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    80% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-120vh) scale(1.05);
+        opacity: 0;
+    }
+}
+
+/* Hero content sits above the decorative layer */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 520px;
+}
+
+/* Heading */
+.hero-content h1 {
+    margin: 0 0 0.35rem;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    /* fluid font size: mobile-first */
+    font-size: clamp(1.6rem, 8.5vw, 2.4rem);
+    line-height: 1.05;
+}
+
+/* meta date/location */
+.hero-content .meta {
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Countdown (simple block for now) */
+.countdown {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.7rem;
+    border-radius: 10px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.04);
+    color: #111;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Primary CTA button (rounded pill) */
+.btn-primary {
+    display: inline-block;
+    border: 0;
+    cursor: pointer;
+    padding: 0.72rem 1.2rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 8px 20px rgba(209, 127, 0, 0.16);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* tactile hover/active/focus states */
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(209, 127, 0, 0.20);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:focus-visible {
+    outline: 3px solid rgba(246, 168, 0, 0.18);
+    outline-offset: 3px;
+}
+
+/* -------- About Section -------- */
+#about {
+    padding: 3rem 1.5rem;
+    background: #fffefc;
+    text-align: center;
+}
+
+#about h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0;
+    /* start hidden */
+}
+
+#about p {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* Fun beer icon accent */
+#about::before {
+    content: "🍺";
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: bounceEmoji 1.8s ease-in-out infinite;
+}
+
+/* Bouncy emoji */
+@keyframes bounceEmoji {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Fade + slide text in from bottom */
+@keyframes fadeSlideIn {
+    0% {
+        transform: translateY(15px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+#about ul {
+    list-style: none;
+    /* remove default bullets */
+    margin: 2rem auto 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 400px;
+}
+
+#about li {
+    background: #fff;
+    padding: 0.9rem 1.2rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    font-size: 1.05rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    transition: transform 0.15s ease;
+}
+
+#about li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* -------- RSVP Section -------- */
+#rsvp {
+    padding: 3rem 1.25rem;
+    background: #fff8e6;
+    /* light beer foam color */
+    text-align: center;
+}
+
+#rsvp h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Form container */
+#rsvp form {
+    max-width: 420px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Labels */
+#rsvp label {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+/* Inputs + selects */
+#rsvp input,
+#rsvp select {
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    border: 1.5px solid #ddd;
+    font-size: 1rem;
+    font-family: inherit;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* focus states for accessibility */
+#rsvp input:focus,
+#rsvp select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(246, 168, 0, 0.2);
+    outline: none;
+}
+
+/* Submit button matches hero button */
+#rsvp button[type="submit"] {
+    margin-top: 0.5rem;
+    border: 0;
+    cursor: pointer;
+    padding: 0.85rem 1.2rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    box-shadow: 0 8px 20px rgba(209, 127, 0, 0.16);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+#rsvp button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(209, 127, 0, 0.20);
+}
+
+#rsvp button[type="submit"]::after {
+    content: "🍺";
+    position: absolute;
+    right: 1rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+#rsvp button[type="submit"]:hover::after {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* -------- Guest Beer Board -------- */
+#guest-board {
+    padding: 3rem 1.5rem;
+    background: #fdfdfd;
+    text-align: center;
+}
+
+#guest-board h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-dark);
+}
+
+#guest-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#guest-list li {
+    background: #fff;
+    padding: 0.9rem 1.2rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    transition: transform 0.15s ease;
+    opacity: 0;
+    /* start hidden */
+}
+
+/* Keyframes for fade + slide in */
+@keyframes fadeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply animation when new class is added */
+#guest-list li.appear {
+    animation: fadeSlideIn 0.6s ease forwards;
+    animation-delay: 0.4s;
+}
+
+#guest-list li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* -------- Beer Quiz -------- */
+#quiz {
+    padding: 3rem 1.5rem;
+    background: #fff8e6;
+    text-align: center;
+}
+
+#quiz h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-dark);
+}
+
+#quiz form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#quiz .question p {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+#quiz label {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    margin: 0.3rem 0;
+    border-radius: 10px;
+    background: #fff;
+    border: 1.5px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#quiz input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+#quiz label:hover {
+    background: #f4c241;
+    border-color: var(--accent);
+}
+
+#quiz-result {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.hidden {
+    display: none;
+}
+
+/* -------- Footer / Final CTA -------- */
+#footer {
+    padding: 3rem 1.5rem;
+    background: var(--accent-dark);
+    color: #fff;
+    text-align: center;
+}
+
+#footer h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#footer p {
+    margin: 0.5rem 0;
+}
+
+#footer .btn-primary {
+    display: inline-block;
+    margin: 1rem 0;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--accent-dark);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+#footer .btn-primary:hover {
+    transform: scale(1.05);
+}
+
+#footer .contact {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+
+
+/* ======= Larger screens (desktop) ======= */
+@media (min-width: 768px) {
+    .hero {
+        padding: 6rem 2.5rem;
+    }
+
+    .hero-content {
+        max-width: 760px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.2rem, 6.2vw, 3.4rem);
+    }
+
+    .countdown {
+        font-size: 1.05rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .btn-primary {
+        padding: 0.9rem 1.6rem;
+        font-size: 1.05rem;
+    }
+
+    /* About section */
+    /* Make the <ul> a horizontal flexbox */
+    #about ul {
+        display: flex;
+        flex-direction: row;
+        /* row instead of column */
+        justify-content: center;
+        gap: 2rem;
+        /* space between items */
+        max-width: 800px;
+        margin: 1.5rem auto 0;
+    }
+
+    /* Each list item shares equal width */
+    #about li {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* RSVP form */
+    #rsvp form {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    #rsvp input,
+    #rsvp select,
+    #rsvp button {
+        font-size: 1.1rem;
+    }
+
+    /* Guest board */
+    #guest-list {
+        max-width: 700px;
+    }
+
+    /* Quiz */
+    #quiz form {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+    }
+
+    #quiz .question {
+        flex: 1 1 280px;
+        text-align: left;
+    }
+
+    /* Footer */
+    #footer h2 {
+        font-size: 2rem;
+    }
+}

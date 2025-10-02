@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Beer Tasting Night</title>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <!-- decorative bubbles (aria-hidden so screen-readers ignore them) -->
+        <div class="bubbles" aria-hidden="true">
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+            <span class="bubble"></span>
+        </div>
+
+        <div class="hero-content">
+            <h1>Beer Tasting Night 🍺</h1>
+            <p class="meta">November 22, 2025 — My Place</p>
+
+            <!-- countdown placeholder (we'll wire JS to this later) -->
+            <div id="countdown" class="countdown" aria-live="polite">00d 00h 00m 00s</div>
+
+            <button class="btn-primary" id="rsvp-btn" type="button">Save me a pint!</button>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About the Event</h2>
+        <p>Join us for an evening of craft beers, snacks, and good vibes!</p>
+        <ul>
+            <li>🍺 6 Craft Beers</li>
+            <li>🥨 Snacks Included</li>
+            <li>🎶 Good Vibes Only</li>
+        </ul>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp">
+        <h2>RSVP</h2>
+        <form>
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name">
+
+            <label for="attendance">Will you join?</label>
+            <select id="attendance" name="attendance">
+                <option value="yes">Yes 🍻</option>
+                <option value="no">No 😢</option>
+            </select>
+
+            <label for="beer">Your Favorite Beer:</label>
+            <input type="text" id="beer" name="beer">
+
+            <button type="submit">Submit RSVP</button>
+        </form>
+    </section>
+
+    <section id="guest-board">
+        <h2>Guest Beer Board 🍻</h2>
+        <ul id="guest-list">
+            <!-- New guests will appear here -->
+        </ul>
+    </section>
+
+
+    <!-- Quiz Section -->
+    <section id="quiz">
+        <h2>Beer Personality Quiz 🍺</h2>
+
+        <form id="beer-quiz">
+            <div class="question">
+                <p>1. What’s your ideal Friday night?</p>
+                <label><input type="radio" name="q1" value="ipa"> Out at a buzzing pub 🍻</label>
+                <label><input type="radio" name="q1" value="stout"> Cozy at home with a book 📖</label>
+                <label><input type="radio" name="q1" value="lager"> Hanging with friends at a BBQ 🍔</label>
+            </div>
+
+            <div class="question">
+                <p>2. Pick a snack:</p>
+                <label><input type="radio" name="q2" value="ipa"> Spicy wings 🌶️</label>
+                <label><input type="radio" name="q2" value="stout"> Dark chocolate 🍫</label>
+                <label><input type="radio" name="q2" value="lager"> Pretzels 🥨</label>
+            </div>
+
+            <button type="submit" class="btn-primary">Reveal My Beer Personality!</button>
+        </form>
+
+        <div id="quiz-result" class="hidden"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <h2>See You at the Tasting! 🍻</h2>
+        <p>Bring your best cheers, your favorite beer stories, and let’s make it a night to remember.</p>
+    
+        <a href="#rsvp" class="btn-primary">RSVP Now</a>
+    
+        <p class="contact">Questions? Text me at <a href="tel:+1234567890">+123 456 7890</a></p>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
